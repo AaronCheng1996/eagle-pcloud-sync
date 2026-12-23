@@ -1,0 +1,8 @@
+{
+	"name": "eagle-pcloud-sync-plugin",
+	"private": true,
+	"license": "MIT",
+	"scripts": {
+		"test": "node --test test/library.test.js test/login.test.js test/quickxor.test.js test/sync.test.js"
+	}
+}

@@ -1,0 +1,18 @@
+{
+    "id": "046574a0-6533-4677-8aa5-a9823e9c2749",
+    "version": "1.1.0",
+    "platform": "all",
+    "arch": "all",
+    "name": "pcloud-sync",
+    "logo": "/logo.png",
+    "keywords": ["pcloud", "google drive", "onedrive", "sync", "backup", "同步", "備份"],
+    "devTools": false,
+    "main": {
+        "serviceMode": true,
+        "url": "index.html",
+        "width": 640,
+        "height": 600,
+        "minWidth": 480,
+        "minHeight": 420
+    }
+}

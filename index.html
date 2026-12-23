@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" href="css/style.css">
+	<script src="js/plugin.js"></script>
+</head>
+<body>
+	<main id="login" hidden>
+		<div class="card">
+			<button id="login-back" class="back" aria-label="返回">←</button>
+			<header>
+				<img id="login-logo" alt="">
+				<h1 id="login-title"></h1>
+				<p id="login-text" class="hint"></p>
+			</header>
+			<p class="notice error" role="alert" hidden></p>
+
+			<section data-view="clouds">
+				<button data-cloud="pcloud"><img src="img/pcloud.svg" alt="">使用 pCloud 登入</button>
+				<button data-cloud="google"><img src="img/google.svg" alt="">使用 Google Drive 登入</button>
+				<button data-cloud="onedrive"><img src="img/onedrive.svg" alt="">使用 OneDrive 登入</button>
+			</section>
+
+			<section data-view="pcloud">
+				<form id="password-login">
+					<label>電子郵件 <input name="email" type="email" autocomplete="off" required></label>
+					<label>密碼
+						<span class="secret">
+							<input name="password" type="password" autocomplete="off" required>
+							<button type="button" class="link reveal">顯示</button>
+						</span>
+					</label>
+					<button class="primary">登入</button>
+				</form>
+				<p class="or">或</p>
+				<button id="browser-login">用瀏覽器登入</button>
+				<button id="use-token">使用 access token</button>
+			</section>
+
+			<section data-view="token">
+				<form id="token-login">
+					<label>Access token
+						<span class="secret">
+							<input name="token" type="password" autocomplete="off" required>
+							<button type="button" class="link reveal">顯示</button>
+						</span>
+					</label>
+					<button class="primary">登入</button>
+				</form>
+			</section>
+
+			<section data-view="code">
+				<form id="code-form">
+					<input name="code" inputmode="numeric" autocomplete="off" aria-label="驗證碼" placeholder="驗證碼" required>
+					<p id="code-wrong" class="wrong" role="alert" hidden>驗證碼不正確，請再輸入一次。</p>
+					<button class="primary">確認</button>
+				</form>
+				<button class="login-cancel">取消</button>
+				<p id="code-missing" class="hint">沒收到信的話，請看看垃圾郵件匣，或取消後確認電子郵件和密碼。</p>
+			</section>
+
+			<section data-view="waiting">
+				<div class="spinner"></div>
+				<button class="login-cancel">取消</button>
+			</section>
+		</div>
+		<p id="login-note" class="hint">只會讀取 Eagle，不會更動你的圖庫。密碼不會儲存。</p>
+	</main>
+
+	<main id="folder" hidden>
+		<p class="notice error" role="alert" hidden></p>
+		<h1>選擇備份資料夾</h1>
+		<p class="hint">「<span class="library-name"></span>」會同步到這裡。請選只放這份備份的資料夾：清理時會刪除裡面所有 Eagle 沒有的檔案。</p>
+		<p id="folder-note" class="notice"></p>
+		<nav id="folder-path" aria-label="目前位置"></nav>
+		<ul id="folder-list"></ul>
+		<form id="folder-new">
+			<input name="name" placeholder="新資料夾名稱" aria-label="新資料夾名稱" required>
+			<button>新增</button>
+		</form>
+		<footer>
+			<button id="folder-use" class="primary">使用這個資料夾</button>
+			<button id="folder-cancel">取消</button>
+			<button class="link logout">登出</button>
+		</footer>
+	</main>
+
+	<main id="sync" hidden>
+		<p class="notice error" role="alert" hidden></p>
+		<header>
+			<div>
+				<strong class="library-name"></strong> → <img id="target-logo" alt=""> <span id="target"></span>
+				<div id="account" class="hint"></div>
+			</div>
+			<div>
+				<button id="folder-change" class="link">更換資料夾</button>
+				<button class="link logout">登出</button>
+			</div>
+		</header>
+		<h1 id="status" aria-live="polite"></h1>
+		<div id="progress" hidden>
+			<progress></progress>
+			<p class="hint"></p>
+		</div>
+		<div id="problems"></div>
+		<div id="plan"></div>
+		<footer>
+			<button id="start" class="primary">同步</button>
+			<button id="cancel">取消</button>
+			<button id="check">重新檢查</button>
+			<button id="verify" title="用校驗碼比對所有已同步的檔案，第一次需要幾分鐘">完整驗證</button>
+			<button id="clean" class="danger"></button>
+		</footer>
+	</main>
+</body>
+</html>
